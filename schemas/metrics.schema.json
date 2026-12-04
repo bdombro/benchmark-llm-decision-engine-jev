@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "#/$defs/metrics.schema.json",
+  "$defs": {
+    "metrics.schema.json": {
+      "type": "object",
+      "properties": {
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "trial1",
+            "trial2",
+            "trial3"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fixtureCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "baselineCalibrationFpr": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]+\\/[0-9]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "providers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "gemini-flash-lite",
+              "jev",
+              "openai-decisions",
+              "gemini-decision"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "string",
+                "minLength": 1
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "coverage": {
+                "type": "string",
+                "pattern": "^[0-9]+\\/[0-9]+$"
+              },
+              "phishing": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "caught": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "missed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "caught",
+                      "missed",
+                      "total"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "legitimate": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "flagged": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "cleared": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "hardNegativeFlagged": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "hardNegativeTotal": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "flagged",
+                      "cleared",
+                      "total",
+                      "hardNegativeFlagged",
+                      "hardNegativeTotal"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "p50Ms": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "p95Ms": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "pairedMedianDeltaMs": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "estimatedCostUsd": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "costPerThousandUsd": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "timeouts": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "errors": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "model",
+              "threshold",
+              "coverage",
+              "phishing",
+              "legitimate",
+              "p50Ms",
+              "p95Ms",
+              "pairedMedianDeltaMs",
+              "estimatedCostUsd",
+              "costPerThousandUsd",
+              "timeouts",
+              "errors"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "holdoutDisagreements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^/]+\\/(jev|openai-decisions|gemini-decision)$"
+          }
+        }
+      },
+      "required": [
+        "runId",
+        "seed",
+        "fixtureCount",
+        "baselineCalibrationFpr",
+        "providers",
+        "holdoutDisagreements"
+      ],
+      "additionalProperties": false,
+      "title": "Benchmark Metrics Summary",
+      "description": "Precomputed calibration, full-run accuracy, latency, cost, and holdout disagreement metrics in metrics.yaml."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+runs/**/*.jsonl
+.cache/
+fixtures/
+data/private/
+

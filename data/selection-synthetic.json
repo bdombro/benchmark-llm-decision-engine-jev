@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "status": "synthetic_probe",
+  "humanReviewed": false,
+  "providerCleared": false,
+  "clearedProviders": [],
+  "unclearedProviders": [
+    "gemini-flash-lite",
+    "jev",
+    "openai-decisions",
+    "gemini-decision"
+  ],
+  "seed": 20261203,
+  "pinnedAt": "2026-12-03T19:43:32Z",
+  "shortfalls": [
+    "Synthetic Keycloak probes are kept strictly separate from headline phishing/legitimate counts."
+  ],
+  "items": [
+    {
+      "id": "synth-keycloak-emailVerification",
+      "sourceId": "keycloak-en",
+      "family": "keycloak-emailVerification",
+      "split": "calibration",
+      "label": "synthetic_probe",
+      "subtype": "synthetic_account_notice",
+      "theme": "account_security",
+      "difficulty": "hard_negative",
+      "sanitizedHash": "44b723e86bdc29e7ddb594cfe398249a61ef2c16994ea18178e31217301fa94e"
+    },
+    {
+      "id": "synth-keycloak-eventLoginError",
+      "sourceId": "keycloak-en",
+      "family": "keycloak-eventLoginError",
+      "split": "holdout",
+      "label": "synthetic_probe",
+      "subtype": "synthetic_account_notice",
+      "theme": "account_security",
+      "difficulty": "hard_negative",
+      "sanitizedHash": "e5c1b6f1db4e9b02088e07a0ed170566a9d033afdd004637d4ecd858e33da938"
+    },
+    {
+      "id": "synth-keycloak-executeActions",
+      "sourceId": "keycloak-en",
+      "family": "keycloak-executeActions",
+      "split": "holdout",
+      "label": "synthetic_probe",
+      "subtype": "synthetic_account_notice",
+      "theme": "account_security",
+      "difficulty": "hard_negative",
+      "sanitizedHash": "e70052193d7027ce2e4ec560863c991523c2ae9d1841ca4ff10dec04363e4a2a"
+    },
+    {
+      "id": "synth-keycloak-orgInvite",
+      "sourceId": "keycloak-en",
+      "family": "keycloak-orgInvite",
+      "split": "calibration",
+      "label": "synthetic_probe",
+      "subtype": "synthetic_account_notice",
+      "theme": "account_security",
+      "difficulty": "ordinary",
+      "sanitizedHash": "1b90bc1cdd36a3241b23a9fa747734aa38f7c8dc0e762f4d987d2031a1fd538c"
+    },
+    {
+      "id": "synth-keycloak-passwordReset",
+      "sourceId": "keycloak-en",
+      "family": "keycloak-passwordReset",
+      "split": "calibration",
+      "label": "synthetic_probe",
+      "subtype": "synthetic_account_notice",
+      "theme": "account_security",
+      "difficulty": "hard_negative",
+      "sanitizedHash": "bb91482daecd510fca09ec556edd8d0d48c34343a92c2c908703b7e9658fd599"
+    }
+  ]
+}

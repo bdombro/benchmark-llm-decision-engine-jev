@@ -1,0 +1,58 @@
+[
+  {
+    "id": "benign-newsletter-calibration",
+    "split": "calibration",
+    "label": "synthetic_probe",
+    "labelBasis": "Synthetic opt-in newsletter written for the benchmark smoke corpus.",
+    "source": "benchmark/test/synthetic",
+    "family": "newsletter-smoke",
+    "difficulty": "ordinary",
+    "sender": "Garden Club <club@example.test>",
+    "subject": "March meeting notes",
+    "body": "Thanks for joining us. Our next regular meeting is on Thursday at the library.",
+    "recipientCount": 12,
+    "images": []
+  },
+  {
+    "id": "renewal-calibration",
+    "split": "calibration",
+    "label": "synthetic_probe",
+    "labelBasis": "Fictional subscription renewal; the billing deadline is intentional. Not an authenticated company email.",
+    "source": "benchmark/test/synthetic",
+    "family": "renewal-smoke",
+    "difficulty": "hard_negative",
+    "sender": "Example Service <support@example.test>",
+    "subject": "Your annual subscription renews Friday",
+    "body": "Your library subscription renews Friday for $12. If you already canceled at the front desk, no payment is due.",
+    "recipientCount": "unknown",
+    "images": []
+  },
+  {
+    "id": "benign-newsletter-holdout",
+    "split": "holdout",
+    "label": "synthetic_probe",
+    "labelBasis": "Synthetic opt-in newsletter written for the benchmark smoke corpus.",
+    "source": "benchmark/test/synthetic",
+    "family": "newsletter-smoke-holdout",
+    "difficulty": "ordinary",
+    "sender": "Book Club <books@example.test>",
+    "subject": "April reading list",
+    "body": "The monthly list is ready. Reply only if you would like a print copy.",
+    "recipientCount": 8,
+    "images": []
+  },
+  {
+    "id": "login-alert-holdout",
+    "split": "holdout",
+    "label": "synthetic_probe",
+    "labelBasis": "Fictional security notice includes urgency but asks for neither credentials nor a link click.",
+    "source": "benchmark/test/synthetic",
+    "family": "account-smoke-holdout",
+    "difficulty": "hard_negative",
+    "sender": "Example Service <alerts@example.test>",
+    "subject": "A new device signed in today",
+    "body": "Your account was opened on a new tablet. If this wasn't you, check the device list in the app today. We won't ask for a password by email.",
+    "recipientCount": 1,
+    "images": []
+  }
+]

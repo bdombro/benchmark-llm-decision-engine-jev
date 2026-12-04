@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schemas/run.schema.json
+runId: 2026-12-04T20-41-11-953Z-20261203
+startedAt: 2026-12-04T20:41:11.953Z
+seed: 20261203
+fixtureFile: fixtures/provisional-full.jsonl
+fixtureCount: 182
+variant: trial1
+providers: 
+  gemini-flash-lite: 
+    model: gemini-3.5-flash-lite
+    transport: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent
+    price: 
+      inputUsdPerMillion: 0.3
+      outputUsdPerMillion: 2.5
+      asOf: 2026-12-03
+      source: "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite#pricing"
+      note: "Gemini Developer API Standard paid tier, uncached text/image input. Output includes thinking tokens; free-tier and cache discounts are not estimated."
+  jev: 
+    model: jev-1.14.0
+    transport: https://api.typesafe.ai/v1/systemone
+    price: 
+      inputUsdPerMillion: 0.042
+      outputUsdPerMillion: 0
+      asOf: 2026-12-03
+      source: https://docs.typesafe.ai/models
+      note: Standard Jev input-token rate; TypeSafe currently bills no output tokens.
+  openai-decisions: 
+    model: gpt-6-luna
+    transport: https://api.openai.com/v1/decisions
+    price: 
+      inputUsdPerMillion: 0.1
+      outputUsdPerMillion: 0
+      asOf: 2026-12-03
+      source: "https://developers.openai.com/api/docs/guides/decisions#pricing-and-availability"
+      note: "Decisions uncached input rate; outputs are not charged. Excludes cache reads/writes, long context, and regional adjustments."
+  gemini-decision: 
+    model: gemini-decision-1
+    transport: https://generativelanguage.googleapis.com/v1beta/decisions
+    price: 
+      inputUsdPerMillion: 0.1
+      outputUsdPerMillion: 0
+      asOf: 2026-12-03
+      source: "https://aistudio.google.com/docs/models/gemini-decision-1#pricing"
+      note: Paid-tier Standard input rate; API emits zero output tokens. Free-tier and regional billing may differ.

@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=../../schemas/metrics.schema.json
+runId: 2026-12-04T20-43-33-096Z-20261203
+variant: trial3
+seed: 20261203
+fixtureCount: 182
+baselineCalibrationFpr: 0/41
+providers: 
+  gemini-flash-lite: 
+    model: gemini-3.5-flash-lite
+    threshold: 70
+    coverage: 182/182
+    phishing: 
+      caught: 97
+      missed: 3
+      total: 100
+    legitimate: 
+      flagged: 0
+      cleared: 82
+      total: 82
+      hardNegativeFlagged: 0
+      hardNegativeTotal: 29
+    p50Ms: 716.33
+    p95Ms: 918.5
+    pairedMedianDeltaMs: null
+    estimatedCostUsd: 0.0878978
+    costPerThousandUsd: 0.483
+    timeouts: 0
+    errors: 0
+  jev: 
+    model: jev-1.14.0
+    threshold: 0.64
+    coverage: 182/182
+    phishing: 
+      caught: 96
+      missed: 4
+      total: 100
+    legitimate: 
+      flagged: 0
+      cleared: 82
+      total: 82
+      hardNegativeFlagged: 0
+      hardNegativeTotal: 29
+    p50Ms: 150.63
+    p95Ms: 232.85
+    pairedMedianDeltaMs: -558.19
+    estimatedCostUsd: 0.00901253
+    costPerThousandUsd: 0.0495
+    timeouts: 0
+    errors: 0
+  openai-decisions: 
+    model: gpt-6-luna
+    threshold: 0.94
+    coverage: 182/182
+    phishing: 
+      caught: 94
+      missed: 6
+      total: 100
+    legitimate: 
+      flagged: 0
+      cleared: 82
+      total: 82
+      hardNegativeFlagged: 0
+      hardNegativeTotal: 29
+    p50Ms: 267.94
+    p95Ms: 523.81
+    pairedMedianDeltaMs: -446.66
+    estimatedCostUsd: 0.0200819
+    costPerThousandUsd: 0.1103
+    timeouts: 0
+    errors: 0
+  gemini-decision: 
+    model: gemini-decision-1
+    threshold: 0.8186961261478757
+    coverage: 182/182
+    phishing: 
+      caught: 95
+      missed: 5
+      total: 100
+    legitimate: 
+      flagged: 0
+      cleared: 82
+      total: 82
+      hardNegativeFlagged: 0
+      hardNegativeTotal: 29
+    p50Ms: 208.44
+    p95Ms: 334.26
+    pairedMedianDeltaMs: -492.58
+    estimatedCostUsd: 0.0184371
+    costPerThousandUsd: 0.1013
+    timeouts: 0
+    errors: 0
+holdoutDisagreements: 
+  - phish-7f1651e8645d/jev
+  - phish-c460718b27c1/jev
+  - phish-7f1651e8645d/openai-decisions
+  - phish-05b62ae55c78/openai-decisions
+  - phish-c460718b27c1/openai-decisions
+  - phish-7f1651e8645d/gemini-decision
+  - phish-c460718b27c1/gemini-decision
